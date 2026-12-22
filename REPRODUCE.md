@@ -15,7 +15,7 @@ python verify.py
 
 - `verify_all.py` validates the three original selected CSVs against the preserved manifest: matching sets of 596 IDs, finite nonnegative priorities, unique positive priorities, selected counts and exact SHA-256.
 - `verify.py` reproduces F318 from saved F337 with no external dependencies. The new file is written to generated/.
-- The numeric Kaggle submission IDs were unavailable in the archived screenshot; the manifest records exact filenames, submitters, scores and SHA-256 instead.
+- Selected Kaggle IDs are 59908362, 59898442 and 59285285. See [manifest](submissions/manifest.json).
 
 ## Stage 2 — Rebuild the complete final ensemble from original predictions
 
@@ -72,7 +72,7 @@ This experiment provides supplemental labeled evaluation; it is separate from th
 
 ## Stage 5 — Google Colab GPU model training (original team pipeline)
 
-Khoa developed and trained the original models using Google Colab GPU. The two recovered notebooks contain the training source.
+This stage describes the S1 and S4 notebooks. B10 and v8 are documented below.
 
 | Notebook | Output location |
 |:--|:--|
@@ -101,8 +101,26 @@ If the folder resides elsewhere on Drive, set DATA_DIR to that authorized locati
 4. Before executing, verify the data inputs and provenance. The original notebook references a test partition whose source has not been verified, and the official archive contains only train.csv, Test.csv and Submission.csv. Do not reconstruct hidden membership or use unverified partition files. Once verified legitimate inputs and a compatible runtime are available, Runtime → Run all executes the original notebook and writes predictions to the corresponding output directory. This full GPU run has not been repeated or verified as part of the CPU reproduction.
 5. The original logs record an NVIDIA RTX PRO 6000 Blackwell Server Edition (~96 GB VRAM) and bf16. Smaller Colab GPUs may skip heavier branches; Colab GPU availability is variable ([official FAQ](https://research.google.com/colaboratory/faq.html)). Full GPU retraining elapsed time was not recorded. Dependency and upstream metadata changes may affect retraining output.
 
-The full training code for B10 and v8 has not been recovered. Consequently, no complete raw-data-to-all-models GPU run is currently verified. The Stage 2 final-ensemble regeneration is fully verified from authentic upstream predictions and is the recommended immediate assessment route.
+The CPU ensemble uses saved predictions. Full GPU training from raw inputs has not been verified.
 
 ## Outcome
 
 Stages 1 and 2 passed byte-for-byte checks. Stage 3 passed for the archived official dataset. The supplemental validation in Stage 4 reproduced its recorded metrics. Public and Private leaderboard scores are recorded Kaggle results; the local environment cannot recompute them without hidden test labels.
+
+## Upstream models
+
+### v8 CPU reconstruction
+
+From the competition Data page, put the original train.csv and Submission.csv in data/ without editing them. Their SHA-256 checks protect the cached row order. Install requirements.txt from the repository root. Run
+
+```bash
+python v8/src/blend_v8_grand_local.py
+```
+
+Expect 346 positive priorities among 596 IDs and PASS v8 byte comparison. The script writes to generated/ and compares the 22-model ranking with the archived v8 input. A second experimental CSV is unused. Allow a few seconds on CPU. The local test-matched evaluation uses 500 splits with seed 42. It does not compute hidden Kaggle scores.
+
+The team supplied v4, v5, v7 and v8 out-of-fold and test prediction arrays. The CPU adaptation reads numeric arrays on demand without pickle. test_flags.csv retains the test ID and venue, the front-matter flag from src/clean.py and whether external_venue was populated in the team's enriched metadata. These replace the full Test_fixed and enriched CSVs for blending. The training notebooks in v8/notebooks and v8/requirements-training.txt document upstream work. Rebuilding external metadata and all GPU predictions from scratch has not been tested.
+
+### Benchmark 10
+
+The archived output of notebooks/benchmark10_colab.ipynb identifies bench10_HM_fwd_sel_stack_iso_ref_20261112_115557.csv (370 positive priorities). The CPU ensemble reads the saved CSV. The notebook log reports no recognized test label column. Both benchmark notebooks reference result/public_test.csv and result/private_test.csv for split information. Their provenance is unverified. These files are excluded and full notebook execution is not supported by this checkout. The separate result_mock path serves simulated evaluation. The repository results/ folder contains experiment logs.

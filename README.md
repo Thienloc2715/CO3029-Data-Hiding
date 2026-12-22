@@ -33,10 +33,14 @@ All three submissions were marked Selected on Kaggle. The competition uses the h
 | [`Infinity.csv`](submissions/Infinity.csv) | 331 | 0.67833 | 0.64758 | `7efe685df8293868` |
 | [`final_twostage_stack_mix_a0_25_t0_31_20261202_093312.csv`](predictions/final_twostage_stack_mix_a0_25_t0_31_20261202_093312.csv) | 337 | 0.67698 | 0.64778 | `ea807e235f6dfabd` |
 
-The selected filenames, submitters, scores and full SHA-256 hashes are recorded in [`submissions/manifest.json`](submissions/manifest.json). Numeric submission identifiers were not displayed in the team's archived Kaggle Submissions view and are recorded as unavailable. Leaderboard scores are retrieved from Kaggle's recorded results; hidden labels are unavailable locally.
+Selected Kaggle IDs are **59908362** (ketthucroinhe), **59898442** (Infinity) and **59285285** (S1-mix). See the [manifest](submissions/manifest.json) for filenames and checksums.
+
+### CPU verification
+
+With Python 3.12, install dependencies using `python -m pip install -r requirements.txt`, then run `python verify_all.py`, `python verify.py` and `python reproduce_ensemble.py` from the repository root. [Additional B10 and v8 instructions](REPRODUCE.md#upstream-models) cover the recovered source and separate v8 test.
 
 > [!IMPORTANT]
-> The final F318 file has been reproduced byte-for-byte from the five original team prediction CSVs. CPU verification and ensembling require no GPU, Docker, raw competition data or model cache. The original S1 and S4 GPU notebooks are included (see Section 7.4). The training sources of B10 and v8 have not been recovered, so full retraining of every branch remains incomplete.
+> The final F318 file has been reproduced byte-for-byte from the five original team prediction CSVs. CPU verification and ensembling require no GPU, Docker, raw competition data or model cache. The original S1 and S4 GPU notebooks are included (see Section 7.4). B10 and v8 sources are included. End-to-end GPU retraining remains unverified.
 
 ### 1.2 Team members
 
@@ -330,18 +334,18 @@ For immediate grading, use the verified CPU ensemble route in Section 7.2. It re
 | Stage | Hardware / environment | Runtime or status |
 |:--|:--|:--|
 | Verify all three submissions | CPU, Python standard library | ~0.07 s measured locally |
-| Verify F318 from F337 | CPU, Python standard library | ~0.06 s measured locally |
+| B10 and v8 | GPU training time unknown | B10 archived output log, v8 CPU blend verified from cached predictions |
 | Rebuild F337 and F318 | CPU, pinned dependencies | ~1.3 s measured locally, after installation |
 | Supplemental grouped CV | CPU; 15 labeled folds | Successfully rerun; wall time was not logged |
 | Original S1 / S4 training (Google Colab) | NVIDIA RTX PRO 6000 Blackwell, ~96 GB VRAM; bf16 | Large cached run; full retraining time unavailable |
-| Original B10 / v8 training | Source training artifacts incomplete | Original predictions recovered; full training unavailable |
+| Verify F318 from F337 | CPU, Python standard library | ~0.06 s measured locally |
 
 The timings above are specific to the local verification environment and exclude installation.
 
 ### Reproduction scope and limitations
 
 - **Verified:** all three selected submission files retain their exact hashes and official test IDs; the final F337/F318 ensemble is reproduced byte-for-byte from genuine team predictions. The supplementary labeled baseline is also reproducible.
-- **Training archives:** S1 and S4 notebooks are stored for inspection, with the original dependency list. B10 and v8 are represented by their original prediction files. Full retraining requires additional code and a verified source for any external artifacts.
+- **Training archives:** See [B10](notebooks/benchmark10_colab.ipynb) and [v8](v8/notebooks). Full GPU retraining requires additional inputs and provenance checks.
 - **Fair evaluation:** Public leaderboard feedback informed blending and threshold selection. Historical synthetic selection analyses are decision-history experiments and are excluded from validation evidence. The team used AI assistance in analysis and blending code. No local command computes the official private score because the hidden test labels are unavailable.
 - **Documentation:** [course rules excerpt](docs/assignment_rules_excerpt.md) and the team report explain the task and rubric. Preserve the final commit hash, repository URL and selected submission identifiers in the report.
 

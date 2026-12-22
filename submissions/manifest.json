@@ -2,12 +2,12 @@
   "competition": "assignment-data-mining-261",
   "team": "Data Hiding",
   "private_rank_reported": 5,
-  "score_source": "Kaggle submission screenshot provided by team; numeric submission IDs not displayed",
+  "score_source": "Kaggle submissions response, team 17152205",
   "submissions": [
     {
       "filename": "ketthucroinhe.csv",
       "path": "submissions/ketthucroinhe.csv",
-      "kaggle_submission_id": null,
+      "kaggle_submission_id": 59908362,
       "selected": true,
       "best_private": true,
       "submitted_by": "Trần Thiên Lộc",
@@ -20,7 +20,7 @@
     {
       "filename": "Infinity.csv",
       "path": "submissions/Infinity.csv",
-      "kaggle_submission_id": null,
+      "kaggle_submission_id": 59898442,
       "selected": true,
       "best_private": false,
       "submitted_by": "Trần Thiên Lộc",
@@ -33,7 +33,7 @@
     {
       "filename": "final_twostage_stack_mix_a0_25_t0_31_20261202_093312.csv",
       "path": "predictions/final_twostage_stack_mix_a0_25_t0_31_20261202_093312.csv",
-      "kaggle_submission_id": null,
+      "kaggle_submission_id": 59285285,
       "selected": true,
       "best_private": false,
       "submitted_by": "Bùi Đăng Khoa",
