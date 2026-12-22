@@ -2,7 +2,9 @@
 
 **Data Hiding · Semester 261 · Ho Chi Minh City University of Technology (HCMUT)**
 
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Execution](https://img.shields.io/badge/Ensemble-CPU-2563EB) ![Verification](https://img.shields.io/badge/CSV_Reproduction-PASS-16803C) ![Docker](https://img.shields.io/badge/Docker-Not_required-64748B)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Training](https://img.shields.io/badge/Training-Google_Colab_GPU-F9AB00?logo=googlecolab&logoColor=white) ![Execution](https://img.shields.io/badge/Ensemble-CPU-2563EB) ![Verification](https://img.shields.io/badge/CSV_Reproduction-PASS-16803C) ![Docker](https://img.shields.io/badge/Docker-Not_required-64748B)
+
+Google Colab GPU was used for the original model development by the team. CPU commands reproduce the ensemble from the resulting predictions and verify the submissions.
 
 Solution repository for the [Assignment Data Mining - 261](https://www.kaggle.com/competitions/assignment-data-mining-261) course competition. The objective is to recommend relevant computer science research papers and rank them in a useful reading order across 596 test papers, using a submission with the columns `id,priority`. A positive priority includes a paper in the reading list; larger values place it earlier.
 
@@ -34,7 +36,7 @@ All three submissions were marked Selected on Kaggle. The competition uses the h
 The selected filenames, submitters, scores and full SHA-256 hashes are recorded in [`submissions/manifest.json`](submissions/manifest.json). Numeric submission identifiers were not displayed in the team's archived Kaggle Submissions view and are recorded as unavailable. Leaderboard scores are retrieved from Kaggle's recorded results; hidden labels are unavailable locally.
 
 > [!IMPORTANT]
-> The final F318 file has been reproduced byte-for-byte from the five original team prediction CSVs. CPU verification and ensembling require no GPU, Docker, raw competition data or model cache. The training sources of B10 and v8 have not been recovered, so full retraining of every branch remains incomplete.
+> The final F318 file has been reproduced byte-for-byte from the five original team prediction CSVs. CPU verification and ensembling require no GPU, Docker, raw competition data or model cache. The original S1 and S4 GPU notebooks are included (see Section 7.4). The training sources of B10 and v8 have not been recovered, so full retraining of every branch remains incomplete.
 
 ### 1.2 Team members
 
@@ -285,6 +287,44 @@ Expected: original data hashes pass, the test ID set matches each selected submi
 
 ---
 
+### 7.4 Original GPU training in Google Colab
+
+The archived notebooks were developed and run by Khoa on Google Colab. They contain the actual model training and stacking source; the CPU verification commands in Sections 7.1–7.3 are a separate execution mode.
+
+| Notebook | Role | Original output location |
+|:--|:--|:--|
+| [`notebooks/pipeline.ipynb`](notebooks/pipeline.ipynb) | S1-mix and S1-iso model training and two-stage stacking | `test_data/runs/final/submissions/` |
+| [`notebooks/benchmark2_colab.ipynb`](notebooks/benchmark2_colab.ipynb) | S4 / Benchmark 2 training and evaluation | `test_data/runs/bench2/submissions/` |
+
+**Colab runtime setup**
+
+1. Download the authorized repository and extract the two `.ipynb` files. Open [Google Colab](https://colab.research.google.com/) and choose **File → Upload notebook**. Upload the desired original notebook.
+2. Select **Runtime → Change runtime type → GPU**. Connect and check GPU availability in a new cell:
+
+```python
+import torch
+print(torch.cuda.is_available())
+if torch.cuda.is_available():
+    print(torch.cuda.get_device_name(0))
+```
+
+3. In the notebook configuration cell, set the path to the authorized Google Drive data folder:
+
+```python
+DATA_DIR = "/content/drive/MyDrive/test_data"
+MOUNT_DRIVE = True
+CACHE_TAG = "v1"
+```
+
+The setup cell mounts Google Drive and installs the original Colab dependencies. The code reads the data folder and reuses compatible artifacts in `DATA_DIR/runs/v1/cache/`. If using an existing team cache, ensure the instructor has permission to access the Drive folder and uses an authorized copy; the repository does not itself grant Drive access. The original hardware was an RTX PRO 6000 Blackwell server-class GPU (~96 GB VRAM), so available Colab GPUs may omit some heavy models. Colab resources vary by allocation and subscription ([Colab FAQ](https://research.google.com/colaboratory/faq.html)).
+
+4. Before running all notebook cells, confirm the input provenance and configuration. The recovered original notebooks refer to an unverified test split; the official archive itself contains only train.csv, Test.csv and Submission.csv. Do not construct hidden partitions or run using unverified partition files. The GPU archive is provided for technical inspection and conditional rerunning with legitimate inputs. A complete verified raw-data-to-model GPU run is currently unavailable.
+5. With the appropriate verified inputs and compatible environment, use **Runtime → Run all** to execute the original notebook. Expected output directories are listed above. The recovered B10/v8 predictors remain available as CSVs, while their original training code is missing.
+
+For immediate grading, use the verified CPU ensemble route in Section 7.2. It reconstructs the actual selected submission without needing the GPU cache.
+
+---
+
 ## 8. Hardware, Runtime & Reproducibility
 
 | Stage | Hardware / environment | Runtime or status |
@@ -293,7 +333,7 @@ Expected: original data hashes pass, the test ID set matches each selected submi
 | Verify F318 from F337 | CPU, Python standard library | ~0.06 s measured locally |
 | Rebuild F337 and F318 | CPU, pinned dependencies | ~1.3 s measured locally, after installation |
 | Supplemental grouped CV | CPU; 15 labeled folds | Successfully rerun; wall time was not logged |
-| Original S1 / S4 training | NVIDIA RTX PRO 6000 Blackwell, ~96 GB VRAM; bf16 | Large cached run; full retraining time unavailable |
+| Original S1 / S4 training (Google Colab) | NVIDIA RTX PRO 6000 Blackwell, ~96 GB VRAM; bf16 | Large cached run; full retraining time unavailable |
 | Original B10 / v8 training | Source training artifacts incomplete | Original predictions recovered; full training unavailable |
 
 The timings above are specific to the local verification environment and exclude installation.

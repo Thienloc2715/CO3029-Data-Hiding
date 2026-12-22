@@ -70,13 +70,38 @@ The TF-IDF and Logistic Regression baseline uses only labeled training data and 
 
 This experiment provides supplemental labeled evaluation; it is separate from the original GPU predictors and the final ensemble.
 
-## Stage 5 — Original model training archives and remaining limitations
+## Stage 5 — Google Colab GPU model training (original team pipeline)
 
-The archived notebooks/pipeline.ipynb and notebooks/benchmark2_colab.ipynb contain the team's recovered S1 and S4 source. Their DATA_DIR configuration points to the original Drive data; the original dependency list is preserved in requirements-training.txt. Large model caches and checkpoints are stored outside Git.
+Khoa developed and trained the original models using Google Colab GPU. The two recovered notebooks contain the training source.
 
-The historical training notebook refers to a test partition whose source has not been verified; use the official competition data and avoid unverified test partition information in new evaluations. The full training code for B10 and v8 has not been recovered. Therefore a complete raw-data-to-all-models training command is not currently verified. The Stage 2 final-ensemble regeneration is fully verified from authentic upstream predictions.
+| Notebook | Output location |
+|:--|:--|
+| [pipeline.ipynb](notebooks/pipeline.ipynb) | `DATA_DIR/runs/final/submissions/` |
+| [benchmark2_colab.ipynb](notebooks/benchmark2_colab.ipynb) | `DATA_DIR/runs/bench2/submissions/` |
 
-GPU runtime: original logs record an NVIDIA RTX PRO 6000 Blackwell Server Edition (~96 GB VRAM) and bf16. Full GPU retraining elapsed time was not recorded. Package and hardware differences and external metadata updates may change future retraining output.
+1. Download the repository and extract the notebook files. Open [Google Colab](https://colab.research.google.com/), then File → Upload notebook and select the desired notebook.
+2. Select Runtime → Change runtime type → GPU. Connect to the runtime and check:
+
+```python
+import torch
+assert torch.cuda.is_available(), "Select a GPU runtime in Colab"
+print(torch.cuda.get_device_name(0))
+```
+
+3. Set the original configuration cell (first code cell, after the title):
+
+```python
+DATA_DIR = "/content/drive/MyDrive/test_data"
+MOUNT_DRIVE = True
+CACHE_TAG = "v1"
+```
+
+If the folder resides elsewhere on Drive, set DATA_DIR to that authorized location. The notebook setup cell mounts Drive and installs dependencies. The original dependency list is preserved in requirements-training.txt. Original run tags are `final` and `bench2`; both notebooks share the compatible cache location `DATA_DIR/runs/v1/cache/`. The instructor needs separate authorized access to any necessary Drive cache; large caches are deliberately excluded from Git.
+
+4. Before executing, verify the data inputs and provenance. The original notebook references a test partition whose source has not been verified, and the official archive contains only train.csv, Test.csv and Submission.csv. Do not reconstruct hidden membership or use unverified partition files. Once verified legitimate inputs and a compatible runtime are available, Runtime → Run all executes the original notebook and writes predictions to the corresponding output directory. This full GPU run has not been repeated or verified as part of the CPU reproduction.
+5. The original logs record an NVIDIA RTX PRO 6000 Blackwell Server Edition (~96 GB VRAM) and bf16. Smaller Colab GPUs may skip heavier branches; Colab GPU availability is variable ([official FAQ](https://research.google.com/colaboratory/faq.html)). Full GPU retraining elapsed time was not recorded. Dependency and upstream metadata changes may affect retraining output.
+
+The full training code for B10 and v8 has not been recovered. Consequently, no complete raw-data-to-all-models GPU run is currently verified. The Stage 2 final-ensemble regeneration is fully verified from authentic upstream predictions and is the recommended immediate assessment route.
 
 ## Outcome
 
