@@ -1,0 +1,47 @@
+{
+  "competition": "assignment-data-mining-261",
+  "team": "Data Hiding",
+  "private_rank_reported": 5,
+  "score_source": "Kaggle submission screenshot provided by team; numeric submission IDs not displayed",
+  "submissions": [
+    {
+      "filename": "ketthucroinhe.csv",
+      "path": "submissions/ketthucroinhe.csv",
+      "kaggle_submission_id": null,
+      "selected": true,
+      "best_private": true,
+      "submitted_by": "Trần Thiên Lộc",
+      "public_score": 0.68066,
+      "private_score": 0.651,
+      "rows": 596,
+      "positive": 318,
+      "sha256": "0e4ecccdd5a5a3aceaff19861ae3f1e5e191a2510f5aace43e216762052efa0c"
+    },
+    {
+      "filename": "Infinity.csv",
+      "path": "submissions/Infinity.csv",
+      "kaggle_submission_id": null,
+      "selected": true,
+      "best_private": false,
+      "submitted_by": "Trần Thiên Lộc",
+      "public_score": 0.67833,
+      "private_score": 0.64758,
+      "rows": 596,
+      "positive": 331,
+      "sha256": "7efe685df82938688571b9a4228f0601cee78eef04fd26bec45012501e933def"
+    },
+    {
+      "filename": "final_twostage_stack_mix_a0_25_t0_31_20261202_093312.csv",
+      "path": "predictions/final_twostage_stack_mix_a0_25_t0_31_20261202_093312.csv",
+      "kaggle_submission_id": null,
+      "selected": true,
+      "best_private": false,
+      "submitted_by": "Bùi Đăng Khoa",
+      "public_score": 0.67698,
+      "private_score": 0.64778,
+      "rows": 596,
+      "positive": 337,
+      "sha256": "ea807e235f6dfabdfbf38fb51a4aed3334ed23ab18534b70ecb14d6ad3b3e04d"
+    }
+  ]
+}

@@ -7,11 +7,13 @@ Trường Đại học Bách khoa – ĐHQG TP.HCM
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Execution](https://img.shields.io/badge/Ensemble-CPU-2563EB) ![Verification](https://img.shields.io/badge/Verification-PASS-16803C) ![Docker](https://img.shields.io/badge/Docker-Not_required-64748B)
 
-[Chạy kiểm tra](#1-chạy-kiểm-tra-submission) · [Tái tạo ensemble](#2-tái-tạo-toàn-bộ-ensemble) · [Đánh giá local](#3-đánh-giá-local-trên-dữ-liệu-gốc) · [Cấu trúc](#5-cấu-trúc-repository)
+[Hướng dẫn tái lập chi tiết](REPRODUCE.md) · [Chạy kiểm tra](#1-chạy-kiểm-tra-submission) · [Tái tạo ensemble](#2-tái-tạo-toàn-bộ-ensemble) · [Đánh giá local](#3-đánh-giá-local-trên-dữ-liệu-gốc) · [Cấu trúc](#5-cấu-trúc-repository)
 
 ---
 
 ## Tổng quan
+
+**Cuộc thi:** [Assignment Data Mining - 261](https://www.kaggle.com/competitions/assignment-data-mining-261) · **Nhóm:** Data Hiding.
 
 Nhóm xây dựng danh sách ưu tiên đọc cho 596 bài báo khoa học. Mỗi bài nhận một giá trị `priority` hữu hạn; điểm cao hơn được đọc trước. Các bài có điểm 0 nằm ngoài danh sách đề xuất. Hệ thống kết hợp phân loại, stacking và các dự đoán thành phần để cân bằng độ liên quan ở đầu danh sách và độ bao phủ bài liên quan.
 
@@ -21,6 +23,8 @@ Nhóm xây dựng danh sách ưu tiên đọc cho 596 bài báo khoa học. Mỗ
 | Public leaderboard | **0.68066** |
 | Hạng Private | **5** |
 | Số bài được đề xuất | **318 / 596 (53,36%)** |
+
+**Submission chính:** [ketthucroinhe.csv](submissions/ketthucroinhe.csv) · [Manifest ba bản nộp](submissions/manifest.json) · [Runbook tái lập](REPRODUCE.md).
 
 Nguồn điểm: kết quả Kaggle được nhóm ghi nhận. Hai bước tái tạo CSV đã được chạy độc lập trên CPU và khớp từng byte với bản nộp tải lại từ Kaggle.
 
@@ -34,6 +38,7 @@ Nguồn điểm: kết quả Kaggle được nhóm ghi nhận. Hai bước tái 
 **Bước 2.** Mở Terminal / PowerShell tại thư mục gốc chứa `verify.py`. Khuyến nghị Python 3.12.
 
 ```bash
+python verify_all.py
 python verify.py
 ```
 
@@ -46,7 +51,7 @@ Nếu Windows dùng Python Launcher, có thể thay `python` bằng `py -3.12`.
 | Số priority bằng 0 | 278 |
 | Kết quả so sánh CSV | PASS – trùng từng byte |
 
-Tệp tạo ra tại `generated/F318_final_huber_cliff_k318.csv`. Bước này lấy F337 lưu trong repository để kiểm tra phép cắt top-318.
+`verify_all.py` kiểm tra metadata, 596 ID, số bài chọn, ưu tiên hữu hạn và SHA-256 của cả ba submission đã chọn; `verify.py` kiểm tra riêng F318. Tệp tạo ra tại `generated/F318_final_huber_cliff_k318.csv`. Bước này lấy F337 lưu trong repository để kiểm tra phép cắt top-318.
 
 ## 2. Tái tạo toàn bộ ensemble
 
@@ -126,9 +131,11 @@ Tải dữ liệu từ tab **Data** của cuộc thi *Assignment Data Mining - 2
 | `data/Test.csv` | 596 bài không có nhãn; định dạng RTF bọc CSV được script xử lý |
 | `data/Submission.csv` | Mẫu ID và priority |
 
-Dữ liệu chính thức và cache lớn được giữ bên ngoài Git. Chạy:
+Dữ liệu chính thức và cache lớn được giữ bên ngoài Git. Hash được ghi trong [audit/source_sha256.txt](audit/source_sha256.txt). Chạy:
+
 
 ```bash
+python verify_all.py --data-dir data
 python audit/audit_data.py data/train.csv data/Test.csv --sample data/Submission.csv
 ```
 
@@ -180,6 +187,8 @@ Notebook được lưu để kiểm tra code gốc; Benchmark 2 đã bỏ output
 ```text
 CO3029-Data-Hiding/
 ├── README.md
+├── REPRODUCE.md                # Runbook từng bước
+├── verify_all.py               # Kiểm tra 3 CSV đã chọn
 ├── verify.py                    # Kiểm tra nhanh F318 từ F337
 ├── reproduce_ensemble.py        # Tạo lại F337 và F318
 ├── requirements.txt            # Môi trường ensemble trên CPU
@@ -197,13 +206,13 @@ CO3029-Data-Hiding/
 
 ## 6. Các bản nộp được ghi nhận
 
-| Tệp trên Kaggle | Số bài chọn | Public | Private |
-|:--|--:|--:|--:|
-| `final_twostage_stack_mix_a0_25_t0_31_20261202_093312.csv` | 337 | 0.67698 | 0.64778 |
-| `Infinity.csv` | 331 | 0.67833 | 0.64758 |
-| **`ketthucroinhe.csv`** | **318** | **0.68066** | **0.65100** |
+| Submission đã chọn | Số bài | Public | Private | SHA-256 (16 ký tự đầu) |
+|:--|--:|--:|--:|:--|
+| [`ketthucroinhe.csv`](submissions/ketthucroinhe.csv) | 318 | 0.68066 | 0.65100 | `0e4ecccdd5a5a3ac` |
+| [`Infinity.csv`](submissions/Infinity.csv) | 331 | 0.67833 | 0.64758 | `7efe685df8293868` |
+| [`final_twostage_stack_mix_a0_25_t0_31_20261202_093312.csv`](predictions/final_twostage_stack_mix_a0_25_t0_31_20261202_093312.csv) | 337 | 0.67698 | 0.64778 | `ea807e235f6dfabd` |
 
-Điểm và thứ hạng lấy từ ghi nhận của nhóm trên Kaggle. File F318 được kiểm chứng khớp chính xác với `submissions/ketthucroinhe.csv`.
+Điểm và thứ hạng lấy từ ghi nhận Kaggle của nhóm. Cả ba CSV nguyên bản được kiểm tra bằng `verify_all.py`. Numeric submission ID chưa hiển thị trong ảnh Submissions, nên [manifest](submissions/manifest.json) ghi tên file, điểm và SHA-256 đầy đủ. Không tự đặt ID.
 
 ## 7. Thành viên
 
