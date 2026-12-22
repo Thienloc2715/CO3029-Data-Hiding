@@ -1,0 +1,17 @@
+numpy
+pandas
+scipy
+scikit-learn
+torch
+transformers>=4.51
+sentence-transformers>=3.0
+peft
+accelerate
+sentencepiece
+tiktoken
+protobuf
+mlxtend
+lightgbm
+catboost
+requests
+tqdm

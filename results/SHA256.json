@@ -1,0 +1,11 @@
+{
+  "predictions/bench10_HM_fwd_sel_stack_iso_ref_20261112_115557.csv": "5f52dc09c11ed50de4d7f28ecf8596c1753d81ed67d5634ea640aff1d0babe22",
+  "predictions/bench2_HM_REF_c_u_h_nh_n_p_egthr_0_22_20261104_070423.csv": "4a27c5c420e38978ddb78b5cd062b68f85dc156d51c1b21a97f86f68369412ce",
+  "predictions/final_twostage_stack_iso_20261202_093312.csv": "265964b70c18834c9f4a5759c33291d4b10f07182b43450a8c74d1ef5e4c12a4",
+  "predictions/final_twostage_stack_mix_a0_25_t0_31_20261202_093312.csv": "ea807e235f6dfabdfbf38fb51a4aed3334ed23ab18534b70ecb14d6ad3b3e04d",
+  "predictions/submission_v8_decoupled_grand22.csv": "cfeb986ab79f8f5c4ac5930cc2b28712c2b4b5fb34298a740f033795d20fc621",
+  "submissions/F318_final_huber_cliff_k318.csv": "0e4ecccdd5a5a3aceaff19861ae3f1e5e191a2510f5aace43e216762052efa0c",
+  "submissions/F_final_4family_huber_k337.csv": "0314558730e28ed80170250de6388de713fe26f6ed79513c4279b7d24eb316ed",
+  "submissions/Infinity.csv": "7efe685df82938688571b9a4228f0601cee78eef04fd26bec45012501e933def",
+  "submissions/ketthucroinhe.csv": "0e4ecccdd5a5a3aceaff19861ae3f1e5e191a2510f5aace43e216762052efa0c"
+}

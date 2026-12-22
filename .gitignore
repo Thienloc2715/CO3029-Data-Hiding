@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+generated/
+data/*
+!data/README.md
+runs/
+cache/
+*.pt
+*.safetensors
+.env
