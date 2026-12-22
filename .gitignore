@@ -9,3 +9,6 @@ cache/
 *.pt
 *.safetensors
 .env
+# Local predictions on labeled training data
+audit/baseline_oof.csv
+audit/error_cases.tex
